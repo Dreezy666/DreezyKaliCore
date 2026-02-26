@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DreezyKaliCore 3D</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: monospace;
+    }
+
+    #loading {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #00ffcc;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="loading">Inicializando sistema...</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  // Geometria 3D
+  const geometry = new THREE.TorusKnotGeometry(1, 0.4, 100, 16);
+
+  const material = new THREE.MeshStandardMaterial({
+    color: 0x00ffff,
+    emissive: 0x0088ff,
+    metalness: 0.8,
+    roughness: 0.2
+  });
+
+  const torusKnot = new THREE.Mesh(geometry, material);
+  scene.add(torusKnot);
+
+  // Luzes
+  const light = new THREE.PointLight(0x00ffff, 2);
+  light.position.set(5, 5, 5);
+  scene.add(light);
+
+  const ambientLight = new THREE.AmbientLight(0x111111);
+  scene.add(ambientLight);
+
+  camera.position.z = 4;
+
+  document.getElementById("loading").style.display = "none";
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    torusKnot.rotation.x += 0.01;
+    torusKnot.rotation.y += 0.01;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+
+</body>
+</html>
